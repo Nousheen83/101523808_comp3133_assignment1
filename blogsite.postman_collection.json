@@ -1,0 +1,69 @@
+{
+  "info": {
+    "_postman_id": "89e71eb4-1965-4b19-aa66-8d6cde3b8708",
+    "name": "blogsite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46253304"
+  },
+  "item": [
+    {
+      "name": "http://localhost:8080/api/blogs",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\r\n  searchEmployeeByDeptOrDesig(department:\"IT\") {\r\n    first_name\r\n    department\r\n  }\r\n}",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/blogs' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n    \"title\": \"Test Blog in blogsite DB\",\r\n    \"slug\": \"test-blog-blogsite\",\r\n    \"content\": \"<p>This is a test blog for blogsite DB</p>\",\r\n    \"category\": \"General\",\r\n    \"coverImage\": \"https://via.placeholder.com/600x300\"\r\n}'\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8080/api/blogs",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"store\": \"685e841bc7ba8f991d4b05cc\",\r\n  \"title\": \"20% Off on Calendars\",\r\n  \"code\": \"CAL20\",\r\n  \"type\": \"code\",\r\n  \"description\": \"Get 20% off all 2024 calendars\",\r\n  \"isExclusive\": true\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/blogs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "blogs"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
